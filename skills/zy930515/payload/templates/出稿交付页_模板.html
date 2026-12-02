@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【填：主题名】· 抖音双方向文案 + 分镜预演</title>
+<style>
+:root{
+  --dy:#fe2c55; --dy-d:#e11d48; --dy-soft:#fff1f4; --dy-line:#ffd4de; --dy2:#25f4ee;
+  --ink:#17181a; --ink2:#42464d; --ink3:#878d96; --line:#ececef;
+  --bg:#fafafb; --side:#101014; --ok:#12855b; --warn:#b87503;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{display:flex;min-height:100vh}
+
+/* ── 侧栏 ── */
+aside{width:244px;flex:0 0 244px;background:var(--side);color:#cfd5e0;padding:22px 15px 26px;
+  position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.logo i{width:22px;height:22px;border-radius:7px;background:var(--dy);display:block;flex:none;
+  box-shadow:2px 2px 0 var(--dy2)}
+.logo b{font-size:13px;color:#fff;letter-spacing:.02em}
+.side-h{font-size:15px;font-weight:700;color:#fff;line-height:1.5;margin-bottom:3px}
+.side-sub{font-size:10.5px;letter-spacing:.14em;color:#6d7684;margin-bottom:16px}
+aside nav{display:flex;flex-direction:column;gap:2px;border-top:1px solid #26262c;padding-top:13px}
+aside nav a{display:flex;gap:9px;color:#9aa0a8;text-decoration:none;font-size:12.8px;padding:7px 9px;border-radius:7px}
+aside nav a:hover{background:#212127;color:#fff}
+aside nav a.cur{background:var(--dy);color:#fff}
+aside nav .no{font-size:10px;opacity:.65;font-variant-numeric:tabular-nums;min-width:14px}
+.side-tag{margin-top:14px;border-top:1px solid #26262c;padding-top:13px;font-size:11.5px;color:#8b929c;line-height:1.9}
+.side-tag b{color:#dfe3ea;font-weight:600}
+
+/* ── 正文 ── */
+main{flex:1 1 auto;min-width:0;padding:32px 40px 64px;max-width:1140px}
+.phead{margin-bottom:8px}
+.pbadge{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;color:var(--dy-d);
+  background:var(--dy-soft);padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.pbadge i{width:5px;height:5px;border-radius:50%;background:var(--dy);display:block}
+.phead h1{margin:0;font-size:27px;line-height:1.3;letter-spacing:-.01em}
+.phead h1 .sub{display:block;font-size:13.5px;font-weight:400;color:var(--ink3);margin-top:8px}
+.pmeta{font-size:12.5px;color:var(--ink3);margin-top:9px}
+
+.hero{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:23px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);margin-top:3px}
+.kpi.r{border-left:3px solid var(--dy)} .kpi.r b{color:var(--dy-d)}
+.kpi.g{border-left:3px solid var(--ok)} .kpi.g b{color:var(--ok)}
+.ev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.ev img{width:100%;display:block;border-radius:8px}
+.ev figcaption{font-size:10.5px;color:var(--ink3);margin-top:7px;line-height:1.5}
+.note{border:1px solid var(--dy-line);background:var(--dy-soft);border-radius:12px;padding:12px 15px;
+  font-size:13px;color:#8d2740;margin-top:16px}
+.note b{color:var(--dy-d)}
+
+section{margin:32px 0 0;scroll-margin-top:16px}
+.sh{display:flex;align-items:baseline;gap:10px;padding-bottom:9px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.sh .n{font-size:11px;font-weight:800;color:#fff;background:var(--dy);border-radius:5px;padding:2px 7px;letter-spacing:.04em}
+.sh h2{font-size:17.5px;margin:0}
+.sh .en{margin-left:auto;font-size:10px;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase;font-weight:600}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(17,17,17,.03)}
+.card+.card{margin-top:12px}
+.card-hd{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.card-hd .t{font-size:13px;font-weight:700;letter-spacing:.02em}
+.pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--dy-soft);color:var(--dy-d);border:1px solid var(--dy-line)}
+.pill.gray{background:#f4f5f7;color:var(--ink2);border-color:var(--line)}
+.pill.ok{background:#e9f6ef;color:var(--ok);border-color:#cfeadc}
+.pill.cy{background:#e6fdfd;color:#0b7a76;border-color:#b8f0ef}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+ol.pts{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pts li{position:relative;padding:0 0 0 30px;margin-bottom:11px;font-size:14px;line-height:1.8;color:var(--ink2)}
+ol.pts li:before{counter-increment:p;content:counter(p);position:absolute;left:0;top:3px;width:20px;height:20px;
+  border-radius:6px;background:var(--dy-soft);color:var(--dy-d);font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+ol.pts li:last-child{margin-bottom:0}
+ol.pts b{color:var(--ink)}
+ul.flat{margin:0;padding-left:18px;font-size:13.5px;line-height:1.9;color:var(--ink2)}
+.muted{color:var(--ink3);font-size:12.5px}
+
+/* 稿子内容 */
+.title-line{font-size:19px;font-weight:800;line-height:1.5;margin:0 0 4px}
+.title-meta{font-size:11.5px;color:var(--ink3)}
+.block{margin:14px 0 0}
+.lb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.lb span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink3)}
+.copy{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fcfcfd;
+  font-size:14px;line-height:1.85;white-space:pre-wrap;color:var(--ink2)}
+.copy.sm{font-size:13.5px}
+.copy.line{white-space:normal}
+button.cp{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:11.5px;
+  padding:3px 9px;border-radius:6px;cursor:pointer}
+button.cp:hover{border-color:var(--dy);color:var(--dy)}
+button.cp.done{border-color:var(--ok);color:var(--ok)}
+.subs{display:flex;flex-wrap:wrap;gap:6px}
+.subs span{background:#fff;border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12.5px}
+.subs span i{font-style:normal;color:var(--dy);font-size:10.5px;margin-right:5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags em{font-style:normal;color:var(--dy-d);background:var(--dy-soft);border-radius:7px;padding:4px 9px;font-size:12.5px}
+
+/* 表格 */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+/* 七列分镜表：时间/模块/音效不换行，字幕列 nowrap 防单字孤行，整表超宽横向滚 */
+table.sb{min-width:0}
+table.sb td,table.sb th{vertical-align:top}
+table.sb td:nth-child(1){white-space:nowrap;text-align:center;color:var(--dy)}
+table.sb td:nth-child(2){white-space:nowrap}
+table.sb td:nth-child(3){white-space:nowrap}
+table.sb td:nth-child(4){min-width:210px}
+table.sb td:nth-child(5){min-width:200px;white-space:nowrap}
+table.sb td:nth-child(6){white-space:nowrap}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#f7f7f9;font-weight:700;color:var(--ink2);font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+table.key td:first-child{width:100px;color:var(--ink3);font-size:12.5px;white-space:nowrap}
+table.key td{font-size:13.5px}
+
+/* 首帧示意（抖音 9:16，大字压中下） */
+.cv{aspect-ratio:9/16;border-radius:14px;position:relative;overflow:hidden;display:flex;
+  align-items:flex-end;justify-content:center;text-align:center;border:1px solid var(--line);
+  background:repeating-linear-gradient(96deg,#efece9 0 9px,#e6e2de 9px 18px),linear-gradient(180deg,#f7f5f3,#e2ddd8)}
+.cv .big{font-size:26px;font-weight:900;letter-spacing:2px;color:#fff;margin-bottom:24%;
+  text-shadow:0 0 1px #000,2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.cv .tag{position:absolute;bottom:9px;left:9px;font-size:10px;background:rgba(0,0,0,.42);color:#fff;
+  padding:2px 7px;border-radius:5px}
+.cv .fake{position:absolute;right:8px;bottom:8px;width:54px;height:86px;border-radius:8px;
+  background:linear-gradient(180deg,#fdfdfd,#dcdfe4);border:1px solid #cfd3d9;opacity:.95}
+.cv .fake:after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:34px;height:9px;border-radius:4px;background:#b9c0c9}
+.cv .ui{position:absolute;left:8px;top:8px;font-size:9.5px;color:#fff;background:rgba(0,0,0,.4);
+  padding:2px 6px;border-radius:5px}
+
+/* 播放器 */
+.pl{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.stage{aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,#33333c 0%,#1a1a20 55%,#0e0e12 100%)}
+.stage .mod{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  background:var(--dy);padding:3px 8px;border-radius:5px}
+.stage .tm{position:absolute;top:11px;right:10px;font-size:10.5px;color:#9aa0a8;font-variant-numeric:tabular-nums}
+.stage .desc{position:absolute;top:55%;left:6.5%;right:6.5%;font-size:11px;line-height:1.7;color:#b6bcc6}
+.stage .desc:before{content:"画面";display:block;font-size:9px;letter-spacing:.16em;color:#6f7681;margin-bottom:4px}
+.stage .au{position:absolute;top:73.5%;left:6.5%;right:6.5%;font-size:9.5px;color:#78808c;line-height:1.5}
+.stage .cap{position:absolute;bottom:13px;left:11px;right:11px;font-size:16px;font-weight:800;
+  line-height:1.42;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+.stage .card2{position:absolute;left:7%;bottom:70px;font-size:9px;color:#0e0e12;background:#ffd400;
+  padding:2px 6px;border-radius:4px;font-weight:700;display:none}
+
+/* 画面占位示意（线框） */
+.wf{position:absolute;left:5%;right:5%;top:7.5%;height:44%;border:1px dashed rgba(255,255,255,.15);
+  border-radius:9px;background:rgba(255,255,255,.015);overflow:hidden}
+.pr{position:absolute;border:1.4px dashed currentColor;border-radius:5px;display:flex;
+  align-items:center;justify-content:center}
+.pr i{font-style:normal;font-size:7.8px;line-height:1;padding:1.5px 3px;border-radius:3px;
+  background:rgba(0,0,0,.62);color:#fff;white-space:nowrap}
+.pr.person{color:#ff7b8e}
+.pr.person:before{content:"";position:absolute;left:50%;top:-13%;transform:translateX(-50%);
+  width:25%;padding-top:25%;border-radius:50%;border:1.4px dashed currentColor}
+.pr.hand{color:#ffd166;border-radius:50%}
+.pr.device{color:#6cc7ff}
+.pr.floor{color:#c8b184;border-left:0;border-right:0;border-bottom:0}
+.pr.spot{color:#7cf0d0;border-radius:50%;background:radial-gradient(circle,rgba(124,240,208,.2),transparent 70%)}
+.pr.box{color:#9aa0a8}
+.pr.cat{color:#ffa94d;border-radius:50%}
+.pr.zoom{color:#fff;background:rgba(255,255,255,.03)}
+.pr.card{color:#ffd400;background:rgba(255,212,0,.13);border-style:solid}
+.pr.arrow{color:#ffd400;border:0;justify-content:flex-end}
+.pr.arrow:before{content:"";position:absolute;left:0;right:8px;top:50%;border-top:1.5px dashed currentColor}
+.pr.arrow:after{content:"▶";font-size:6.5px;color:#ffd400;line-height:1}
+.pr.ui2{color:#25f4ee;border-style:solid;background:rgba(37,244,238,.1)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:11px;color:var(--ink3)}
+.legend b{font-weight:700;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{font-style:normal;width:11px;height:11px;border-radius:3px;border:1.4px dashed currentColor;display:inline-block}
+.legend .l1{color:#ff7b8e}.legend .l2{color:#6cc7ff}.legend .l3{color:#c8b184}
+.legend .l4{color:#7cf0d0;border-radius:50%}.legend .l5{color:#ffd400}.legend .l6{color:#fff}
+.legend .l7{color:#25f4ee}
+.ctrl{display:flex;align-items:center;gap:9px;margin-top:10px}
+.ctrl button{border:1px solid var(--dy-line);background:#fff;color:var(--dy-d);font:inherit;font-size:12px;
+  font-weight:600;padding:6px 13px;border-radius:8px;cursor:pointer}
+.ctrl button.play{background:var(--dy);border-color:var(--dy);color:#fff;min-width:76px}
+.ctrl button:hover{opacity:.9}
+.ctrl .sp{font-size:11.5px;color:var(--ink3)}
+.bar{height:6px;background:#efeff2;border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--dy);transition:width .08s linear}
+.shots{margin:2px 0 0;padding:0;list-style:none;max-height:404px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+.shots li{display:grid;grid-template-columns:52px 44px 1fr;gap:8px;padding:7px 9px;cursor:pointer;
+  font-size:12px;color:var(--ink2);border-bottom:1px solid #f3f3f5;align-items:baseline}
+.shots li:last-child{border-bottom:0}
+.shots li:hover{background:#fbfbfc}
+.shots li.on{background:var(--dy-soft);color:var(--dy-d)}
+.shots li.on .s{color:var(--dy-d);font-weight:700}
+.shots .t2{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.shots .m2{font-size:10.5px;color:var(--ink3)}
+.shots .s{font-size:12.5px;line-height:1.6}
+
+/* 时间轴 */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tl .step{background:var(--dy-soft);border:1px solid var(--dy-line);border-radius:12px;padding:12px 14px}
+.tl .step b{display:block;font-size:12px;color:var(--dy-d);margin-bottom:4px;letter-spacing:.04em}
+.tl .step p{margin:0;font-size:13px;color:var(--ink2);line-height:1.8}
+
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.9}
+
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr}
+  .pl{grid-template-columns:1fr}
+  .stage{max-width:300px;margin:0 auto}
+}
+@media (max-width:900px){
+  .layout{display:block}
+  aside{position:static;width:auto;height:auto;flex:none;padding:14px}
+  aside nav{flex-direction:row;flex-wrap:wrap;gap:5px}
+  main{padding:20px 14px 48px}
+  .phead h1{font-size:21px}
+  .grid2,.grid3,.tl{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media print{
+  aside{display:none}.layout{display:block}main{padding:0;max-width:none}
+  .ctrl,.bar{display:none}
+  .card{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+  button.cp{display:none}
+}
+</style></head>
+<!--
+  抖音出稿 · 单文件交付页【通用模板】
+  ────────────────────────────────────────────────
+  用法：整份复制 → 改名 <主题>_抖音双方向_<日期>.html → 只改内容，CSS / JS 不要动。
+  替换清单（全部占位符替换完，自检命令必须 0 命中再交付）：
+    1. <title>、侧栏 .side-h/.side-sub/.side-tag、.phead 的 h1 与副标题、.pmeta
+    2. .hero：4 个 KPI（版数/总时长/骨架/违禁词）、可选来源截图 <img>、.note 一句提醒
+    3. #s0：三段基线 5 条（ol.pts）＋ 主题要点表 8 行（table.key）
+    4. #s1 / #s3 / #s5：三个方向/变体各自的标题（发布用）、口播稿、逐句字幕 chips、素材拍法、七列分镜表
+    5. #s2 / #s4 / #s6：底部 DATA（每镜 7 字段）＋ WF（每镜一条线框占位串），镜数＝分镜表行数，各版互相独立
+    6. #s7：备选钩子 3×3 ＋ 测试顺序｜#s8：六维指纹 ＋ 台账 ＋ 自检结果 ＋ 待确认
+    7. footer：出稿人 / 技能版本 / 日期 / 免责
+  验收：headless 逐屏截图（见 references/HTML交付规范.md）；字幕列靠 white-space:nowrap 防单字孤行。
+  交付前自检：占位符计数必须 0（占位漏替换；本注释刻意不写占位符字面量与网址样例，别写回来），外链计数（以网址协议开头的串）也必须 0。
+-->
+<div class="layout">
+
+<aside>
+  <div class="logo"><i></i><b>抖音 · 出稿</b></div>
+  <div class="side-h">【填：主题名】<br>双方向文案 + 分镜预演</div>
+  <div class="side-sub">DY COPY · 【填：YYYY-MM-DD】</div>
+  <nav>
+    <a href="#s0" class="cur"><span class="no">00</span>概览与要点</a>
+    <a href="#s1"><span class="no">01</span>第 1 版 · 【填：机制】</a>
+    <a href="#s2"><span class="no">02</span>分镜预演 · 第 1 版</a>
+    <a href="#s3"><span class="no">03</span>第 2 版 · 【填：机制】</a>
+    <a href="#s4"><span class="no">04</span>分镜预演 · 第 2 版</a>
+    <a href="#s5"><span class="no">05</span>第 3 版 · 【填：机制】</a>
+    <a href="#s6"><span class="no">06</span>分镜预演 · 第 3 版</a>
+    <a href="#s7"><span class="no">07</span>备选钩子与测试</a>
+    <a href="#s8"><span class="no">08</span>指纹与记录</a>
+  </nav>
+  <div class="side-tag">
+    <b>方向</b> 【填：种草向 / 卖货向】<br>
+    <b>引导</b> 【填：购物车 / 评论区 / 收藏（按实际入口）】<br>
+    <b>骨架</b> 【填：骨架压到 30s】<br>
+    <b>自检</b> 【填：E 0 / W 0】
+  </div>
+</aside>
+
+<main>
+
+<div class="phead">
+  <div class="pbadge"><i></i>可发稿 · 种草向 + 卖货向 · 含分镜预演</div>
+  <h1>【填：主题名】 · 抖音双方向文案
+    <span class="sub">【填：方向（种草向/卖货向）· 同主题换六维变体｜口播 / 字幕 / 分镜 / 素材拍法】</span></h1>
+  <div class="pmeta">出稿 【填：日期】｜douyin-viral-copy 【填：版本】｜【填：用了哪份骨架，或「通用口径」】</div>
+</div>
+
+<div class="hero">
+  <div>
+    <div class="kpis">
+      <div class="kpi g"><b>3</b><span>版可发稿</span><i>同骨架 · 三种钩子机制</i></div>
+      <div class="kpi g"><b>【填：N】s</b><span>三版总时长</span><i>【填：30s × 3】</i></div>
+      <div class="kpi r"><b>【填：骨架→30s】</b><span>骨架压缩</span><i>【填：8 段 / 4 段】</i></div>
+      <div class="kpi g"><b>0</b><span>违禁词命中</span><i>【填：E/W 各几条】</i></div>
+    </div>
+    <div class="note"><b>先说清：</b>【填：一句边界提醒，例如参数/权益/入口是占位，发布前补齐；价格以当期官方信息为准；未比对历史就标「未比对历史」】</div>
+  </div>
+  <figure class="ev">
+    <img src="【填：来源截图，贴 data:image/jpeg;base64,... 或删掉这一整段 figure】" alt="【填：截图内容】">
+    <figcaption>【填：来源证据说明：什么渠道、什么页面、关键内容】</figcaption>
+  </figure>
+</div>
+
+<section id="s0">
+  <div class="sh"><span class="n">00</span><h2>概览与要点</h2><span class="en">method</span></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hd"><span class="t">这条片子怎么打</span><span class="pill">5 条结论</span></div>
+      <ol class="pts">
+        <li><b>前段点名人群：</b>【填：第一句喊谁，用什么人群词】</li>
+        <li><b>中段可查信任：</b>【填：放什么能被查证的信任状（对比实测/可查依据/可复现画面）】</li>
+        <li><b>后段活动价：</b>【填：什么权益口径、怎么落成一句能听懂的话（写不出留【权益自填】）】</li>
+        <li><b>句子短：</b>【填：全篇几句、最长句几句，为什么砍到这么多】</li>
+        <li><b>三版关系：</b>同一副骨架，只在段 1 / 钩子换机制，段 11 落点随载体变（【填：本批三版分别换什么】）</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="t">主题要点表</span><span class="pill gray">8 行</span></div>
+      <div class="tw"><table class="key">
+        <tr><td>品类与卖点</td><td>【填：主题｜≤3 个要点，写成 是什么→有什么用→怎么拍】</td></tr>
+        <tr><td>渠道 + 载体</td><td>【填：种草向 / 卖货向，平台=抖音】</td></tr>
+        <tr><td>引流 + CTA</td><td>【填：种草向评论区聊 / 卖货向点购物车（入口按实际写或留【入口自填】）】</td></tr>
+        <tr><td>权益</td><td>【填：券面额与活动名，写不出来的留【权益自填】】】</td></tr>
+        <tr><td>人群</td><td>【填：谁在什么场景下卡住，第一句喊谁】</td></tr>
+        <tr><td>要化解的异议</td><td>【填：≤2 条最容易卡住行动的顾虑】</td></tr>
+        <tr><td>骨架</td><td>【填：几段骨架 → 压到几秒 → 留几个要点】</td></tr>
+        <tr><td>三段基线</td><td>【填：前段人群词｜中段信任状｜后段方向引导】</td></tr>
+      </table></div>
+      <p class="muted" style="margin:10px 0 0">【填：口径提醒，例如「骨架定顺序，主题事实定内容；两者冲突时以使用者提供的信息为准」】</p>
+    </div>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="sh"><span class="n">01</span><h2>第 1 版 · 【填：钩子机制】</h2><span class="en">version 1 · 30s</span></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hd"><span class="pill">【填：机制】</span><span class="pill gray">【填：种草向 · 30s】</span><span class="pill cy">【填：指纹】</span></div>
+      <p class="title-line" id="t1">【填：发布用标题，2-3 个话题】</p>
+      <div class="title-meta">【填：标题机制 + 人群词 + 反差/数字点】</div>
+
+      <div class="block">
+        <div class="lb"><span>口播稿（30s：120-150 字，9-10 行短句）</span><button class="cp" data-t="t1vo">复制</button></div>
+        <div class="copy sm" id="t1vo">【填：口播原文。一句一行，念一遍不拗口；参数写【参数自填】】，权益写【权益自填】】</div>
+      </div>
+
+      <div class="block">
+        <div class="lb"><span>逐句字幕（一句一屏，≤15 字，与分镜「说哪句」逐字一致）</span></div>
+        <div class="subs">
+          <span><i>01</i>【填：字幕 1】</span><span><i>02</i>【填：字幕 2】</span><span><i>03</i>【填：字幕 3】</span>
+          <span><i>04</i>【填：字幕 4】</span><span><i>05</i>【填：字幕 5】</span><span><i>06</i>【填：字幕 6】</span>
+          <span><i>07</i>【填：字幕 7】</span><span><i>08</i>【填：字幕 8】</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="lb"><span>素材拍法（一行说完）</span></div>
+        <div class="copy line">【填：谁出镜（真人/手出镜/纯产品）｜第一帧拍什么｜要不要实拍前后对比】</div>
+      </div>
+
+      <div class="block">
+        <div class="lb"><span>七列分镜表（时间加起来 = 30s，一格不留空）</span></div>
+        <div class="tw"><table class="sb">
+          <tr><th>轴</th><th>时间</th><th>模块</th><th>拍什么 / 怎么拍</th><th>说哪句（字幕照打）</th><th>音乐 / 小音效</th><th>转场 · 字卡 · 素材名</th></tr>
+          <tr><td class="ln">●</td><td>0-3s</td><td>片头</td><td>【填：最抓眼的一帧，怎么拍】</td><td>【填：字幕】</td><td>【填：BGM 情绪 + 起手音效】</td><td>【填：字卡/无】</td></tr>
+          <tr><td class="ln">|</td><td>2-3s</td><td>片头</td><td>【填：补充/细节】</td><td>【填：同句后半】</td><td>【填：拟音】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>3-6s</td><td>场景</td><td>【填：真实家庭场景，人在做什么】</td><td>【填：字幕】</td><td>【填：环境音】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>6-8s</td><td>场景</td><td>【填：细节镜头】</td><td>【填：字幕】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>8-13s</td><td>卖点</td><td>【填：要点 1，必须能看见效果】</td><td>【填：字幕】</td><td>【填：音效点】</td><td>【填：字卡/素材名】</td></tr>
+          <tr><td class="ln">|</td><td>13-18s</td><td>卖点</td><td>【填：要点 2 或对照组】</td><td>【填：字幕】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">●</td><td>18-24s</td><td>钩子</td><td>【填：极限场景/前后对比/时间对比】</td><td>【填：字幕】</td><td>【填：BGM 推】</td><td>【填：字卡】</td></tr>
+          <tr><td class="ln">|</td><td>24-27s</td><td>钩子</td><td>【填：补一刀，破异议】</td><td>【填：字幕】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>27-30s</td><td>引导</td><td>【填：主题+结尾最后定格】</td><td>【填：CTA 原句】</td><td>【填：收尾音】</td><td>【填：字卡】</td></tr>
+          <tr><td class="ln">|</td><td>29-30s</td><td>引导</td><td>【填：动作指向画面】</td><td>【填：CTA 尾句】</td><td>—</td><td>【填】</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="t">首帧示意</span><span class="pill gray">9:16 竖屏</span></div>
+      <div class="cv">
+        <span class="ui">【填：0-3s 首帧】</span>
+        <span class="big">【填：4-8 字大字】</span>
+        <span class="tag">【填：构图说明】</span>
+        <span class="fake"></span>
+      </div>
+      <div class="subs" style="margin-top:12px">
+        <span>首帧画面 = 【填】</span>
+        <span>大字 = 【填：首帧大字 4-8 字】</span>
+        <span>人物 = 【填：出镜/手出镜/纯产品】</span>
+        <span>产品位置 = 【填：不出现 / 露一角 / 全脸】</span>
+        <span>首前 3 秒禁忌 = 不放包装、不放 Logo、不放片头动画</span>
+      </div>
+      <p class="muted" style="margin:10px 0 0">上图只给排版位置：底图换成真实首帧，大字压在画面中下 1/3，右侧留出点赞/评论按钮区。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sh"><span class="n">02</span><h2>分镜预演 · 第 1 版 · 30 秒</h2><span class="en">animatic player</span></div>
+  <div class="card">
+    <div class="card-hd"><span class="t">点播放，按秒走一遍这条片子</span>
+      <span class="pill">【填：N】个镜头</span><span class="pill gray">一条时间轴 + 逐帧字幕 + 线框占位</span></div>
+    <div class="pl" data-player="p1">
+      <div>
+        <div class="stage">
+          <span class="mod">片头</span><span class="tm">0-3s</span>
+          <div class="wf"></div>
+          <div class="desc"></div>
+          <div class="au"></div>
+          <span class="card2" style="display:none"></span>
+          <div class="cap"></div>
+        </div>
+        <div class="bar"><i></i></div>
+        <div class="ctrl">
+          <button class="play">▶ 播放</button>
+          <button class="reset">重播</button>
+          <span class="sp">1.0×</span>
+        </div>
+      </div>
+      <ul class="shots"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="sh"><span class="n">03</span><h2>第 2 版 · 【填：钩子机制】</h2><span class="en">version 2 · 30s</span></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hd"><span class="pill">【填：机制】</span><span class="pill gray">【填：种草向 · 30s】</span><span class="pill cy">【填：指纹】</span></div>
+      <p class="title-line" id="t2">【填：发布用标题，2-3 个话题】</p>
+      <div class="title-meta">【填：标题机制 + 人群词 + 反差/数字点】</div>
+      <div class="block">
+        <div class="lb"><span>口播稿（30s：120-150 字）</span><button class="cp" data-t="t2vo">复制</button></div>
+        <div class="copy sm" id="t2vo">【填：口播原文】</div>
+      </div>
+      <div class="block">
+        <div class="lb"><span>逐句字幕（一句一屏，≤15 字）</span></div>
+        <div class="subs">
+          <span><i>01</i>【填】</span><span><i>02</i>【填】</span><span><i>03</i>【填】</span>
+          <span><i>04</i>【填】</span><span><i>05</i>【填】</span><span><i>06</i>【填】</span>
+          <span><i>07</i>【填】</span><span><i>08</i>【填】</span>
+        </div>
+      </div>
+      <div class="block">
+        <div class="lb"><span>素材拍法（一行说完）</span></div>
+        <div class="copy line">【填：谁出镜｜第一帧拍什么｜要不要实拍对比】</div>
+      </div>
+      <div class="block">
+        <div class="lb"><span>七列分镜表（时间加起来 = 30s）</span></div>
+        <div class="tw"><table class="sb">
+          <tr><th>轴</th><th>时间</th><th>模块</th><th>拍什么 / 怎么拍</th><th>说哪句（字幕照打）</th><th>音乐 / 小音效</th><th>转场 · 字卡 · 素材名</th></tr>
+          <tr><td class="ln">●</td><td>0-3s</td><td>片头</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>2-3s</td><td>片头</td><td>【填】</td><td>【填】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>3-6s</td><td>场景</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>6-8s</td><td>场景</td><td>【填】</td><td>【填】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>8-13s</td><td>卖点</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>13-18s</td><td>卖点</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">●</td><td>18-24s</td><td>钩子</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>24-27s</td><td>钩子</td><td>【填】</td><td>【填】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>27-30s</td><td>引导</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>29-30s</td><td>引导</td><td>【填】</td><td>【填】</td><td>—</td><td>【填】</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="t">首帧示意</span><span class="pill gray">9:16 竖屏</span></div>
+      <div class="cv">
+        <span class="ui">【填：0-3s 首帧】</span>
+        <span class="big">【填：4-8 字大字】</span>
+        <span class="tag">【填：构图说明】</span>
+        <span class="fake"></span>
+      </div>
+      <div class="subs" style="margin-top:12px">
+        <span>首帧画面 = 【填】</span>
+        <span>大字 = 【填】</span>
+        <span>人物 = 【填】</span>
+        <span>产品位置 = 【填】</span>
+        <span>与第 1 版的差别 = 【填：只换什么】</span>
+      </div>
+      <p class="muted" style="margin:10px 0 0">首帧决定 3 秒留人：投流版第一帧就得是痛点画面或效果瞬间，不做铺垫。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sh"><span class="n">04</span><h2>分镜预演 · 第 2 版 · 30 秒</h2><span class="en">animatic player</span></div>
+  <div class="card">
+    <div class="card-hd"><span class="t">同一副骨架，只换段 1 与钩子</span><span class="pill">【填：N】个镜头</span></div>
+    <div class="pl" data-player="p2">
+      <div>
+        <div class="stage">
+          <span class="mod">片头</span><span class="tm">0-3s</span>
+          <div class="wf"></div>
+          <div class="desc"></div>
+          <div class="au"></div>
+          <span class="card2" style="display:none"></span>
+          <div class="cap"></div>
+        </div>
+        <div class="bar"><i></i></div>
+        <div class="ctrl">
+          <button class="play">▶ 播放</button>
+          <button class="reset">重播</button>
+          <span class="sp">1.0×</span>
+        </div>
+      </div>
+      <ul class="shots"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sh"><span class="n">05</span><h2>第 3 版 · 【填：钩子机制】</h2><span class="en">version 3 · 30s</span></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hd"><span class="pill">【填：机制】</span><span class="pill gray">【填：载体 · 30s】</span><span class="pill cy">【填：指纹】</span></div>
+      <p class="title-line" id="t3">【填：发布用标题，2-3 个话题】</p>
+      <div class="title-meta">【填：标题机制 + 人群词 + 反差/数字点】</div>
+      <div class="block">
+        <div class="lb"><span>口播稿（30s：120-150 字）</span><button class="cp" data-t="t3vo">复制</button></div>
+        <div class="copy sm" id="t3vo">【填：口播原文】</div>
+      </div>
+      <div class="block">
+        <div class="lb"><span>逐句字幕（一句一屏，≤15 字）</span></div>
+        <div class="subs">
+          <span><i>01</i>【填】</span><span><i>02</i>【填】</span><span><i>03</i>【填】</span>
+          <span><i>04</i>【填】</span><span><i>05</i>【填】</span><span><i>06</i>【填】</span>
+          <span><i>07</i>【填】</span><span><i>08</i>【填】</span>
+        </div>
+      </div>
+      <div class="block">
+        <div class="lb"><span>素材拍法（一行说完）</span></div>
+        <div class="copy line">【填：谁出镜｜第一帧拍什么｜要不要实拍对比】</div>
+      </div>
+      <div class="block">
+        <div class="lb"><span>七列分镜表（时间加起来 = 30s）</span></div>
+        <div class="tw"><table class="sb">
+          <tr><th>轴</th><th>时间</th><th>模块</th><th>拍什么 / 怎么拍</th><th>说哪句（字幕照打）</th><th>音乐 / 小音效</th><th>转场 · 字卡 · 素材名</th></tr>
+          <tr><td class="ln">●</td><td>0-3s</td><td>片头</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>2-3s</td><td>片头</td><td>【填】</td><td>【填】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>3-6s</td><td>场景</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>6-8s</td><td>场景</td><td>【填】</td><td>【填】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>8-13s</td><td>卖点</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>13-18s</td><td>卖点</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">●</td><td>18-24s</td><td>钩子</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>24-27s</td><td>钩子</td><td>【填】</td><td>【填】</td><td>【填】</td><td>—</td></tr>
+          <tr><td class="ln">●</td><td>27-30s</td><td>引导</td><td>【填】</td><td>【填】</td><td>【填】</td><td>【填】</td></tr>
+          <tr><td class="ln">|</td><td>29-30s</td><td>引导</td><td>【填】</td><td>【填】</td><td>—</td><td>【填】</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="t">首帧示意</span><span class="pill gray">9:16 竖屏</span></div>
+      <div class="cv">
+        <span class="ui">【填：0-3s 首帧】</span>
+        <span class="big">【填：4-8 字大字】</span>
+        <span class="tag">【填：构图说明】</span>
+        <span class="fake"></span>
+      </div>
+      <div class="subs" style="margin-top:12px">
+        <span>首帧画面 = 【填】</span>
+        <span>大字 = 【填】</span>
+        <span>人物 = 【填】</span>
+        <span>产品位置 = 【填】</span>
+        <span>与另两版的差别 = 【填】</span>
+      </div>
+      <p class="muted" style="margin:10px 0 0">三版首帧不许长得一样：同一品投三条，首帧撞脸等于自己抢自己的量。</p>
+    </div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="sh"><span class="n">06</span><h2>分镜预演 · 第 3 版 · 30 秒</h2><span class="en">animatic player</span></div>
+  <div class="card">
+    <div class="card-hd"><span class="t">三条片子互相独立，别混用时间轴</span><span class="pill">【填：N】个镜头</span></div>
+    <div class="pl" data-player="p3">
+      <div>
+        <div class="stage">
+          <span class="mod">片头</span><span class="tm">0-3s</span>
+          <div class="wf"></div>
+          <div class="desc"></div>
+          <div class="au"></div>
+          <span class="card2" style="display:none"></span>
+          <div class="cap"></div>
+        </div>
+        <div class="bar"><i></i></div>
+        <div class="ctrl">
+          <button class="play">▶ 播放</button>
+          <button class="reset">重播</button>
+          <span class="sp">1.0×</span>
+        </div>
+      </div>
+      <ul class="shots"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sh"><span class="n">07</span><h2>备选钩子与测试顺序</h2><span class="en">hooks &amp; test</span></div>
+  <div class="card">
+    <div class="card-hd"><span class="t">每版备选钩子 ×3（换句不换机制，起手不行时直接替换）</span></div>
+    <div class="tw"><table class="key">
+      <tr><td>第 1 版</td><td>备选 A：【填】｜备选 B：【填】｜备选 C：【填】</td></tr>
+      <tr><td>第 2 版</td><td>备选 A：【填】｜备选 B：【填】｜备选 C：【填】</td></tr>
+      <tr><td>第 3 版</td><td>备选 A：【填】｜备选 B：【填】｜备选 C：【填】</td></tr>
+      <tr><td>禁用</td><td>提问式开场（「你家……吗」）、自我介绍、官方腔、参数开场、产品空镜</td></tr>
+    </table></div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card">
+      <div class="card-hd"><span class="t">测试顺序</span><span class="pill gray">2 步</span></div>
+      <div class="tl">
+        <div class="step"><b>第 1 天</b><p>【填：三个方向/变体先发哪个，只让变体指纹成为对照变量】</p></div>
+        <div class="step"><b>第 3-4 天</b><p>【填：看完整的播放/互动/反馈，不只挑单一指标；反应好怎么加更、反应差怎么换备选钩子】</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="t">停用与复用</span></div>
+      <ul class="flat">
+        <li>【填：什么条件下停用某变体（反馈差 / 数据不达标）】</li>
+        <li>【填：反应好的变体怎么复用（每 3 批复用 1 次、句子重写）】</li>
+        <li>【填：跨期不可比提醒：数据结论只在其统计期内成立】</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="sh"><span class="n">08</span><h2>指纹与记录</h2><span class="en">variant &amp; log</span></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-hd"><span class="t">钩子指纹</span></div>
+      <div class="tw"><table class="key">
+        <tr><td>第 1 版</td><td>【填：钩子｜人群词｜信任状｜权益｜方向】</td></tr>
+        <tr><td>第 2 版</td><td>【填】</td></tr>
+        <tr><td>第 3 版</td><td>【填】</td></tr>
+        <tr><td>历史比对</td><td>【填：比对过近 30 天记录 / 未比对历史】</td></tr>
+        <tr><td>台账</td><td>【填：建议追加进 templates/已出稿台账.csv，不擅自代写】</td></tr>
+        <tr><td>自检</td><td>【填：check_copy.py --strict 结果，如 E 0 / W 0】</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><span class="t">待你确认 / 待补</span></div>
+      <ul class="flat">
+        <li>【填：参数与权益，发布前按当期官方信息补齐】</li>
+        <li>【填：方向与引导入口是否按默认】</li>
+        <li>【填：经验口径，需业务复核】</li>
+      </ul>
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi g"><b>0</b><span>违禁词命中</span><i>【填：E/W 各几条】</i></div>
+        <div class="kpi r"><b>【填：N】</b><span>待核实</span><i>参数 · 权益 · 面额</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  出稿：【填：出稿人】 · douyin-viral-copy 【填：版本】 · 【填：日期】 · 单文件离线可开，无外部请求<br>
+  【填：免责一句，例如参数与价格以当期官方信息为准；本页不含未验证数据，不承诺流量/转化/审核结果】
+</footer>
+
+</main>
+</div>
+
+<script>
+var DATA = {
+  /* 每镜一行：[起秒, 止秒, "模块", "画面怎么拍", "字幕原文", "音乐/音效", "字卡或素材名"]
+     镜数、时间必须和上面的七列分镜表逐行对得上；最后一镜的止秒 = 该版总时长；
+     三版各自独立（p1/p2/p3），别混时间轴。下面每版只放 10 条示例，按表填满即可。 */
+  p1: [
+    [0,3,"片头","【填：0-3s 拍什么、怎么运镜】","【填：首句字幕】","【填：BGM 起手】",""],
+    [2,3,"片头","【填：补一个细节】","【填：同句后半】","【填：拟音】",""],
+    [3,6,"场景","【填：真实场景，人在做什么】","【填：字幕】","【填：环境音】","【填：字卡/无】"],
+    [6,8,"场景","【填：细节镜头】","【填：字幕】","",""],
+    [8,13,"卖点","【填：卖点 1，看得见效果】","【填：字幕】","【填：音效点】","【填：字卡】"],
+    [13,18,"卖点","【填：卖点 2 / 对比】","【填：字幕】","","【填：素材名】"],
+    [18,24,"钩子","【填：极限场景或前后对比】","【填：字幕】","【填：BGM 推】","【填：字卡】"],
+    [24,27,"钩子","【填：破异议】","【填：字幕】","",""],
+    [27,30,"引导","【填：主题+结尾定格】","【填：CTA 原句】","【填：收尾】","【填：字卡】"],
+    [29,30,"引导","【填：动作指向】","【填：CTA 尾句】","",""]
+  ],
+  p2: [
+    [0,3,"片头","【填】","【填】","【填】",""],
+    [2,3,"片头","【填】","【填】","",""],
+    [3,6,"场景","【填】","【填】","【填】",""],
+    [6,8,"场景","【填】","【填】","",""],
+    [8,13,"卖点","【填】","【填】","【填】","【填】"],
+    [13,18,"卖点","【填】","【填】","","【填】"],
+    [18,24,"钩子","【填】","【填】","【填】","【填】"],
+    [24,27,"钩子","【填】","【填】","",""],
+    [27,30,"引导","【填】","【填】","【填】","【填】"],
+    [29,30,"引导","【填】","【填】","",""]
+  ],
+  p3: [
+    [0,3,"片头","【填】","【填】","【填】",""],
+    [2,3,"片头","【填】","【填】","",""],
+    [3,6,"场景","【填】","【填】","【填】",""],
+    [6,8,"场景","【填】","【填】","",""],
+    [8,13,"卖点","【填】","【填】","【填】","【填】"],
+    [13,18,"卖点","【填】","【填】","","【填】"],
+    [18,24,"钩子","【填】","【填】","【填】","【填】"],
+    [24,27,"钩子","【填】","【填】","",""],
+    [27,30,"引导","【填】","【填】","【填】","【填】"],
+    [29,30,"引导","【填】","【填】","",""]
+  ]
+};
+
+/* 线框占位示意：类型,x,y,w,h,标签 —— 百分比坐标（相对 9:16 竖框），标签里不要写逗号。
+   类型：person 人/主播（自动带圆圈头）｜hand 手｜device 机器/产品｜floor 地面/台面
+        box 家具/其它方框｜spot 光斑/光效｜card 字卡位｜zoom 特写范围｜cat 宠物｜arrow 运动方向｜ui2 平台 UI 区
+   只为看清「谁在做什么、在哪一格」，不用画好看；和 DATA 一一对应，镜数要一样。 */
+var WF = {
+  p1: [
+    "person,6,14,30,54,女主·半身|device,44,26,18,44,产品|arrow,18,64,44,10,前推",
+    "zoom,10,12,80,64,特写|spot,38,44,24,24,光斑",
+    "floor,0,72,100,28,台面|person,8,16,26,50,手入画|device,50,30,20,40,产品",
+    "zoom,12,14,76,60,细节",
+    "device,26,22,48,50,产品全脸|card,6,80,88,14,字卡位",
+    "box,2,16,47,64,对比前|box,51,16,47,64,对比后",
+    "person,6,12,34,56,女主|device,52,30,18,42,产品|card,6,78,88,14,字卡",
+    "zoom,14,16,72,56,效果特写",
+    "device,22,20,40,46,产品|card,6,76,88,16,CTA 字卡|ui2,74,80,22,16,购物车占位区",
+    "arrow,20,60,46,10,指左下角|ui2,74,80,22,16,购物车占位区"
+  ],
+  p2: [
+    "zoom,8,10,84,60,痛点画面|card,6,80,88,14,字卡",
+    "spot,36,40,26,26,光斑",
+    "floor,0,72,100,28,台面|person,10,16,26,50,手入画",
+    "zoom,12,14,76,60,细节",
+    "device,26,22,48,50,产品",
+    "box,2,16,47,64,旧|box,51,16,47,64,新",
+    "person,6,12,34,56,女主|card,6,78,88,14,字卡",
+    "zoom,14,16,72,56,特写",
+    "device,22,20,40,46,产品|card,6,76,88,16,CTA",
+    "arrow,20,60,46,10,指左下角"
+  ],
+  p3: [
+    "person,4,12,36,56,主播|device,50,28,20,44,产品|card,6,80,88,14,字卡",
+    "spot,38,42,24,24,光斑",
+    "floor,0,72,100,28,台面|person,8,16,26,50,手入画|device,50,30,20,40,产品",
+    "zoom,12,14,76,60,细节",
+    "device,26,22,48,50,产品",
+    "box,2,16,47,64,前|box,51,16,47,64,后",
+    "person,6,12,34,56,女主|card,6,78,88,14,字卡",
+    "zoom,14,16,72,56,特写",
+    "device,22,20,40,46,产品|card,6,76,88,16,CTA|ui2,74,80,22,16,购物车占位区",
+    "arrow,20,60,46,10,指左下角|ui2,74,80,22,16,购物车占位区"
+  ]
+};
+
+function wfHTML(spec){
+  if(!spec) return '';
+  return spec.split('|').map(function(p){
+    var a = p.split(','), lb = a.slice(5).join(',');
+    return '<span class="pr '+a[0]+'" style="left:'+a[1]+'%;top:'+a[2]+'%;width:'+a[3]+'%;height:'+a[4]+'%"><i>'+lb+'</i></span>';
+  }).join('');
+}
+
+document.querySelectorAll('.pl[data-player]').forEach(function(root){
+  var shots = DATA[root.dataset.player];
+  var total = shots[shots.length-1][1];
+  var stage = root.querySelector('.stage');
+  var elMod = stage.querySelector('.mod'), elTm = stage.querySelector('.tm');
+  var elDesc = stage.querySelector('.desc'), elCap = stage.querySelector('.cap');
+  var elAu = stage.querySelector('.au'), elCard = stage.querySelector('.card2');
+  var elWf = stage.querySelector('.wf');
+  var bar = root.querySelector('.bar i');
+  var list = root.querySelector('.shots');
+  var btn = root.querySelector('button.play'), reset = root.querySelector('button.reset');
+  var state = {t:0, playing:false, last:0, raf:0};
+
+  shots.forEach(function(s,i){
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="t2">'+s[0]+'-'+s[1]+'s</span><span class="m2">'+s[2]+'</span><span class="s">'+s[4]+'</span>';
+    li.addEventListener('click', function(){ pause(); state.t = s[0]; render(); });
+    list.appendChild(li);
+  });
+  var items = list.querySelectorAll('li');
+
+  function idx(t){
+    for(var i=0;i<shots.length;i++){ if(t < shots[i][1]) return i; }
+    return shots.length-1;
+  }
+  function render(){
+    var i = idx(state.t), s = shots[i];
+    elMod.textContent = s[2];
+    elTm.textContent = s[0]+'-'+s[1]+'s';
+    elDesc.textContent = s[3];
+    elWf.innerHTML = wfHTML((WF[root.dataset.player] || [])[i]);
+    elCap.textContent = s[4];
+    elAu.textContent = s[5] ? '音效 ' + s[5] : '';
+    if(s[6]){ elCard.style.display='block'; elCard.textContent = s[6]; }
+    else { elCard.style.display='none'; }
+    bar.style.width = Math.max(0,Math.min(100, state.t/total*100)) + '%';
+    for(var k=0;k<items.length;k++){ items[k].classList.toggle('on', k===i); }
+    var cur = items[i]; if(cur && list.scrollHeight > list.clientHeight){
+      var top = cur.offsetTop - list.clientHeight/2 + cur.offsetHeight/2;
+      list.scrollTop = Math.max(0, top);
+    }
+  }
+  function pause(){
+    state.playing = false; cancelAnimationFrame(state.raf);
+    btn.textContent = '▶ 播放';
+  }
+  function tick(ts){
+    if(!state.playing) return;
+    if(!state.last) state.last = ts;
+    state.t += (ts - state.last)/1000;
+    state.last = ts;
+    if(state.t >= total){ state.t = total; render(); pause(); return; }
+    render();
+    state.raf = requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click', function(){
+    if(state.playing){ pause(); return; }
+    if(state.t >= total) state.t = 0;
+    state.playing = true; state.last = 0; btn.textContent = '❚❚ 暂停';
+    state.raf = requestAnimationFrame(tick);
+  });
+  reset.addEventListener('click', function(){ pause(); state.t = 0; render(); });
+
+  var lg = document.createElement('div');
+  lg.className = 'legend';
+  lg.innerHTML = '<b>画面占位图例</b>'
+    + '<span><i class="l1"></i>主播 / 人</span>'
+    + '<span><i class="l2"></i>产品 / 机器</span>'
+    + '<span><i class="l3"></i>地面 / 台面</span>'
+    + '<span><i class="l4"></i>光斑 / 光效</span>'
+    + '<span><i class="l5"></i>字卡 · 箭头＝运动方向</span>'
+    + '<span><i class="l6"></i>特写框</span>'
+    + '<span><i class="l7"></i>平台 UI（购物车 / 点赞区）</span>'
+    + '<span>虚线框只是占位，不是真实画面</span>';
+  root.parentNode.insertBefore(lg, root.nextSibling);
+  render();
+});
+
+document.querySelectorAll('button.cp').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.getElementById(b.dataset.t); if(!el) return;
+    var txt = el.innerText, old = b.textContent;
+    function ok(){ b.textContent='已复制'; b.classList.add('done');
+      setTimeout(function(){ b.textContent=old; b.classList.remove('done'); },1400); }
+    function fb(){
+      var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ b.textContent='复制失败'; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fb); }
+    else { fb(); }
+  });
+});
+
+var links = document.querySelectorAll('aside nav a');
+links.forEach(function(a){
+  a.addEventListener('click', function(){
+    links.forEach(function(x){ x.classList.remove('cur'); }); a.classList.add('cur');
+  });
+});
+</script>
+</body></html>
